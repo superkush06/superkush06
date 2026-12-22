@@ -9,7 +9,7 @@
 
 Hi! My main interests are ML, startups and finance. I'm studying Math &
 Computing at Georgia Tech, I do research at the MIT Center for Collective
-Intelligence, and I'm a software engineering intern at Slashy (YC S25).
+Intelligence, and I was a software engineering intern at Slashy (YC S25) in summer 2026.
 
 Most of this account is numerical libraries written from scratch in Python.
 Three of them run in your browser.
@@ -46,8 +46,8 @@ is looking at, and check every one of the gradients that trained it.
 Watching something go from noise to sentences in half a minute is the part I
 still find a bit unreasonable, and it's why I wanted to build one where I
 could see every moving piece. So there's no autograd in it. Every gradient
-that trains the model on that page is calculus I worked out on paper and typed
-out as NumPy, which means the code is also the explanation. It's
+that trains the model on that page is written out explicitly
+as NumPy, which means the code is also the explanation. It's
 [transformer-from-scratch](https://github.com/superkush06/transformer-from-scratch),
 running in your tab under Pyodide (CPython compiled to WebAssembly).
 
@@ -73,8 +73,8 @@ probability, and watch the arbitrage screen catch it.
 ## Projects
 
 **[transformer-from-scratch](https://github.com/superkush06/transformer-from-scratch)** &nbsp;·&nbsp; a GPT in NumPy with no autograd\
-Attention, LayerNorm, GELU and cross-entropy, with every backward pass derived
-on paper and written out as explicit NumPy. Hand-derived gradients are easy to
+Attention, LayerNorm, GELU and cross-entropy, with every backward pass
+written out as explicit NumPy. Analytic gradients are easy to
 get subtly wrong, so most of the work is the evidence: **1,312 partial
 derivatives**, one for every scalar of every parameter, each measured against a
 central difference, where all 1,312 signs agree and the worst relative error
@@ -83,10 +83,10 @@ where the two agree to 1e-15.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/superkush06/transformer-from-scratch/main/docs/gradcheck_dark.svg">
-  <img src="https://raw.githubusercontent.com/superkush06/transformer-from-scratch/main/docs/gradcheck_light.svg" width="100%" alt="1,312 hand-derived gradients landing on the diagonal one parameter tensor at a time, against the central differences that measure them" />
+  <img src="https://raw.githubusercontent.com/superkush06/transformer-from-scratch/main/docs/gradcheck_light.svg" width="100%" alt="1,312 analytic gradients landing on the diagonal one parameter tensor at a time, against the central differences that measure them" />
 </picture>
 
-<sub>The audit as it runs. Each point is one hand-derived partial derivative against the central difference that measures it, appearing in the order the sweep visits them, a tensor at a time. The panel names the tensor currently under the differences and carries the worst relative error so far, ending at 3.06e-07 in <code>blocks.0.ffn.down.W</code>, which is 327x inside the tolerance CI enforces. From <a href="https://github.com/superkush06/transformer-from-scratch">transformer-from-scratch</a>.</sub>
+<sub>The audit as it runs. Each point is one analytic partial derivative against the central difference that measures it, appearing in the order the sweep visits them, a tensor at a time. The panel names the tensor currently under the differences and carries the worst relative error so far, ending at 3.06e-07 in <code>blocks.0.ffn.down.W</code>, which is 327x inside the tolerance CI enforces. From <a href="https://github.com/superkush06/transformer-from-scratch">transformer-from-scratch</a>.</sub>
 
 **[tinydiff](https://github.com/superkush06/tinydiff)** &nbsp;·&nbsp; reverse-mode autodiff in 920 lines of NumPy, 436 once comments and doctests come out\
 Run a program once, walk the graph back once, and get every partial derivative
@@ -163,7 +163,7 @@ breaking the library turns the row red instead of leaving a stale claim behind.
 | Library | Checked against | Result |
 | :-- | :-- | :-- |
 | transformer-from-scratch | central differences, then PyTorch autograd | 1,312 gradients at 3.06e-07, and 1e-15 against torch |
-| tinydiff | hand-derived closed forms, Giles (2008) for matmul | 66 op and shape pairs, none failed |
+| tinydiff | closed forms, Giles (2008) for matmul | 66 op and shape pairs, none failed |
 | gauss-bandit | Lai-Robbins (1985), Auer et al. (2002) | UCB1 regret 552.6, inside [223.6, 3608.7] |
 | vol-surface | Hagan et al. (2002), Gatheral-Jacquier (2014) | butterfly and calendar screens clean |
 | lobster | Cont (2001), Roll (1984), Bouchaud et al. (2004) | 11 of 14 published facts reproduced |
